@@ -7,9 +7,7 @@
 <title>Incident Report Management</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     font-family: Arial, sans-serif;
@@ -32,12 +30,9 @@ header {
     background: white;
     padding: 20px;
     border-radius: 10px;
-    box-shadow: 0 2px 10px #ddd;
 }
 
-h2 {
-    color: #172554;
-}
+h2 { color: #172554; }
 
 input, textarea, select {
     width: 100%;
@@ -60,16 +55,15 @@ button {
 
 .report {
     background: #f8fafc;
+    color: #172554;
     padding: 12px;
     margin-top: 12px;
     border-left: 4px solid #2563eb;
     border-radius: 5px;
 }
 
-.delete {
-    background: #dc2626;
-    margin-top: 8px;
-}
+.delete { background: #dc2626; margin-top: 8px; }
+
 </style>
 </head>
 
@@ -120,16 +114,23 @@ let incidents = JSON.parse(
 
 const form = document.getElementById("incidentForm");
 
+function saveIncidents() {
+    localStorage.setItem("incidents", JSON.stringify(incidents));
+    displayIncidents();
+}
+
 function displayIncidents() {
+
     const list = document.getElementById("incidentList");
     list.innerHTML = "";
 
     if (incidents.length === 0) {
-        list.innerHTML = "<p>No reports available.</p>";
+        list.textContent = "No reports available.";
         return;
     }
 
     incidents.forEach((item, index) => {
+
         const report = document.createElement("div");
         report.className = "report";
 
@@ -142,28 +143,53 @@ function displayIncidents() {
         const severity = document.createElement("p");
         severity.textContent = "Severity: " + item.severity;
 
-        const status = document.createElement("p");
-        status.textContent = "Status: " + item.status;
+        const statusLabel = document.createElement("label");
+        statusLabel.textContent = "Update Status";
 
-        const button = document.createElement("button");
-        button.className = "delete";
-        button.textContent = "Delete Report";
-        button.addEventListener("click", () => {
+        const statusSelect = document.createElement("select");
+
+        ["Pending", "In Progress", "Resolved"].forEach(status => {
+            const option = document.createElement("option");
+            option.value = status;
+            option.textContent = status;
+            statusSelect.appendChild(option);
+        });
+
+        statusSelect.value = item.status || "Pending";
+
+        statusSelect.addEventListener("change", function() {
+            incidents[index].status = this.value;
+            saveIncidents();
+        });
+
+        const statusText = document.createElement("p");
+        statusText.textContent = "Current Status: " + (item.status || "Pending");
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete";
+        deleteButton.textContent = "Delete Report";
+
+        deleteButton.addEventListener("click", function() {
             incidents.splice(index, 1);
             saveIncidents();
         });
 
-        report.append(heading, description, severity, status, button);
+        report.append(
+            heading,
+            description,
+            severity,
+            statusLabel,
+            statusSelect,
+            statusText,
+            deleteButton
+        );
+
         list.appendChild(report);
     });
 }
 
-function saveIncidents() {
-    localStorage.setItem("incidents", JSON.stringify(incidents));
-    displayIncidents();
-}
-
 form.addEventListener("submit", function(event) {
+
     event.preventDefault();
 
     const incident = {
@@ -174,8 +200,8 @@ form.addEventListener("submit", function(event) {
     };
 
     incidents.push(incident);
-    saveIncidents();
 
+    saveIncidents();
     form.reset();
 
     alert("Incident Report Submitted Successfully!");
