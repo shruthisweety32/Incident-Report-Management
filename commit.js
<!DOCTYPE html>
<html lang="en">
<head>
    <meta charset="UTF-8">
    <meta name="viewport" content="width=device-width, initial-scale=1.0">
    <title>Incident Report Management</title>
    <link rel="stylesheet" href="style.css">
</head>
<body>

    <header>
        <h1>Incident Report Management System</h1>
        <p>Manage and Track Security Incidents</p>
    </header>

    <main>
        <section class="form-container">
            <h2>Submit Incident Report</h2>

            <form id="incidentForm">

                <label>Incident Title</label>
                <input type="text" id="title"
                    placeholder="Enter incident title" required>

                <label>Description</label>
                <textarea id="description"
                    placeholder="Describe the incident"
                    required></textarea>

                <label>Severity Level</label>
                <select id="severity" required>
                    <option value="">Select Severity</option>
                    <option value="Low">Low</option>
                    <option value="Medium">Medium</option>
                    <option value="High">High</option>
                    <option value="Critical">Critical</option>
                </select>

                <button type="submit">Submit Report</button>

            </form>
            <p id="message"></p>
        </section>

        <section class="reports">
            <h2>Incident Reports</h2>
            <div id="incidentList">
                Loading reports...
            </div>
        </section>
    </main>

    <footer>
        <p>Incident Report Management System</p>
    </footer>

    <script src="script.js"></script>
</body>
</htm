@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incident Report Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Incident Report Management System</h1>
+        <p>Manage and Track Security Incidents</p>
+    </header>
+
+    <main>
+        <section class="form-container">
+            <h2>Submit Incident Report</h2>
+
+            <form id="incidentForm">
+
+                <label>Incident Title</label>
+                <input type="text" id="title"
+                    placeholder="Enter incident title" required>
+
+                <label>Description</label>
+                <textarea id="description"
+                    placeholder="Describe the incident"
+                    required></textarea>
+
+                <label>Severity Level</label>
+                <select id="severity" required>
+                    <option value="">Select Severity</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                    <option value="Critical">Critical</option>
+                </select>
+
+                <button type="submit">Submit Report</button>
+
+            </form>
+            <p id="message"></p>
+        </section>
+
+        <section class="reports">
+            <h2>Incident Reports</h2>
+            <div id="incidentList">
+                Loading reports...
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Incident Report Management System</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
